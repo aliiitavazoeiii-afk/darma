@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function AssistantPage() {
-  return <ShoppingAssistant />;
+  return <ShoppingAssistant title={<h1 id="assistant-title">مشاور خرید و راهنمای سایز</h1>} />;
 }
