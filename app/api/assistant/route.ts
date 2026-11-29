@@ -40,7 +40,8 @@ export async function POST(request:Request){
   const ip=(request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown").slice(0,80);
   if(!quota(ip))return reply("ظرفیت گفتگو موقتاً پر شده؛ کمی بعد دوباره امتحان کن.",429);
   try{
-    const response=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:process.env.OPENAI_MODEL?.trim() || "gpt-4.1-mini",instructions,input:messages,store:false,max_output_tokens:500}),cache:"no-store",signal:AbortSignal.timeout(30000)});
+    const model=process.env.OPENAI_MODEL?.trim() || "gpt-6-luna";
+    const response=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model,...(model==="gpt-6-luna"?{reasoning:{effort:"none"}}:{}),instructions,input:messages,store:false,max_output_tokens:500}),cache:"no-store",signal:AbortSignal.timeout(30000)});
     if(!response.ok){console.warn("Darma assistant upstream status",response.status);return reply("مشاور الان در دسترس نیست. لطفاً کمی بعد دوباره امتحان کن.",502);}
     const result=await response.json() as {output?:{type?:string;content?:{type?:string;text?:string;refusal?:string}[]}[]};
     const answer=(result.output || []).flatMap(item=>item.type==="message"?(item.content || []):[]).map(part=>part.type==="output_text"?part.text:part.type==="refusal"?part.refusal:"").filter(Boolean).join("\n").trim();
