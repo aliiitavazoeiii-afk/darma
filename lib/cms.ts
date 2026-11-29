@@ -33,6 +33,7 @@ const str=(value:unknown,max=300):string|undefined=>
 const val=(entry:Record<string,unknown>,name:string)=>str(entry[name],name.includes("text")||name.includes("subtitle")?700:200);
 
 export type CmsHome={
+  single_image?:string; fit_image?:string; solid_image?:string; stripes_image?:string; print_image?:string; journal_image?:string; hero_title?:string; single_label?:string; discount_label?:string; fit_label?:string; patterns_heading?:string; solid_label?:string; stripes_label?:string; print_label?:string; packs_heading?:string; journal_cta?:string;
   hero_eyebrow?:string;hero_subtitle?:string;hero_cta_label?:string;hero_persian_font?:string;hero_licensed_font?:string;
   hero_image?:string;hero_mobile_image?:string;
   daily_eyebrow?:string;daily_title?:string;daily_text?:string;daily_image?:string;daily_cta_label?:string;
@@ -46,6 +47,7 @@ export type CmsCategory={slug:string;name?:string;eyebrow?:string;description?:s
 export type CmsArticle={slug:string;title:string;summary?:string;image?:string};
 
 const contentFields=[
+ "single_image","fit_image","solid_image","stripes_image","print_image","journal_image","hero_title","single_label","discount_label","fit_label","patterns_heading","solid_label","stripes_label","print_label","packs_heading","journal_cta",
  "hero_eyebrow","hero_subtitle","hero_cta_label","hero_persian_font","hero_licensed_font","hero_image","hero_mobile_image",
  "daily_eyebrow","daily_title","daily_text","daily_image","daily_cta_label",
  "best_eyebrow","best_title","best_text","best_image","best_cta_label",
@@ -56,7 +58,7 @@ const contentFields=[
 ] as const;
 
 export async function getCmsHome():Promise<CmsHome> {
-  const data=await api("/items/darma_content?fields="+contentFields.join(",")+"&limit=1");
+  const data=await api("/items/darma_content?fields=*&limit=1");
   const record=obj(Array.isArray(data)?data[0]:data);
   if(!record) return {};
   const out:Record<string,string>={};
@@ -64,7 +66,7 @@ export async function getCmsHome():Promise<CmsHome> {
     const value=val(record,field);
     if(value) out[field]=value;
   }
-  for(const key of ["hero_image","hero_mobile_image","daily_image","best_image","hero_licensed_font"]){
+  for(const key of ["hero_image","hero_mobile_image","daily_image","best_image","hero_licensed_font","single_image","fit_image","solid_image","stripes_image","print_image","journal_image"]){
     if(!isImageId(out[key]))delete out[key];
   }
   return out as CmsHome;
@@ -106,7 +108,7 @@ export async function isApprovedHomepageImage(id:string):Promise<boolean>{
     getCmsHome(),getCmsCategories(),getCmsArticles(),
     api("/items/darma_products?fields=image,status,verified&filter[status][_eq]=published&filter[verified][_eq]=true&limit=200")
   ]);
-  return [home.hero_image,home.hero_mobile_image,home.daily_image,home.best_image,
+  return [home.hero_image,home.hero_mobile_image,home.daily_image,home.best_image,home.single_image,home.fit_image,home.solid_image,home.stripes_image,home.print_image,home.journal_image,
     ...categories.filter(c=>c.visible).map(c=>c.image),...articles.map(a=>a.image),
     ...list(products).filter(p=>p.verified===true && p.status==="published").map(p=>isImageId(p.image)?p.image:undefined)
   ].includes(id);

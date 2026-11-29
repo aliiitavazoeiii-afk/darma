@@ -65,3 +65,4 @@ body {background:var(--paper);color:var(--ink)}
  .format-links a {font-size:.85rem}
  .guide-page {margin:1rem 2%}
 }
+.journal-cover {display:block;width:100%;max-height:24rem;object-fit:cover;border-radius:14px;margin-bottom:1rem}
