@@ -26,12 +26,16 @@ export default async function Home() {
     <main className="atelier">
       <section className="opening hero--product" data-hero-font={font} aria-labelledby="hero-title">
         {font === "licensed" && <style>{`@font-face{font-family:"Darma Licensed Webfont";src:url("/api/font/${copy.hero_licensed_font}") format("woff2");font-weight:100 900;font-display:swap}`}</style>}
-        <div className="opening-copy hero__copy" data-edit="hero_image">
+        <div className="opening-accessible-copy">
           <h1 id="hero-title" data-text="hero_title">{copy.hero_title ?? "دارما"}</h1>
           <p data-text="hero_subtitle">{copy.hero_subtitle ?? "شورت‌های زنانه؛ راحتی رنگی برای هر روز"}</p>
-          <Link data-text="hero_cta_label" className="studio-button" href="/shop">{copy.hero_cta_label ?? "مشاهده مدل‌ها"}</Link>
         </div>
-        <figure className="opening-photo" data-edit="hero_image"><picture><source media="(max-width: 650px)" srcSet={heroMobile}/><img src={heroDesktop} alt="ویترین لباس زیر زنانه دارما" width="800" height="480" fetchPriority="high"/></picture></figure>
+        <figure className="opening-photo" data-edit="hero_image">
+          <Link className="opening-banner-link" href="/shop">
+            <picture><source media="(max-width: 650px)" srcSet={heroMobile}/><img src={heroDesktop} alt="ویترین لباس زیر زنانه دارما" width="2000" height="700" fetchPriority="high"/></picture>
+            <span className="opening-accessible-copy" data-text="hero_cta_label">{copy.hero_cta_label ?? "مشاهده مدل‌ها"}</span>
+          </Link>
+        </figure>
       </section>
       <nav className="quick-row" aria-label="انتخاب سریع">
         <Link data-edit="single_image" className="quick single" href="/shop/single"><img src={publicCmsImage(copy.single_image) ?? "/media/color/single.webp"} alt=""/><b data-text="single_label">{copy.single_label ?? "مدل‌های تکی"}</b></Link>

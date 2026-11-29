@@ -78,8 +78,17 @@ try{
         await page.locator(".model-menu summary").click();
         assert.ok(await page.locator(".model-menu a[href='/shop/pack-4']").isVisible());
         await page.locator(".model-menu summary").click();
-        const primary=await page.locator(".studio-button").evaluate(node=>getComputedStyle(node).backgroundColor);
-        assert.equal(primary,"rgb(173, 20, 56)");
+        assert.equal(await page.locator(".opening .opening-copy").count(),0,"No separate yellow text panel");
+        assert.equal(await page.locator(".opening .studio-button").count(),0,"No separate hero CTA");
+        assert.equal(await page.locator(".opening-banner-link").getAttribute("href"),"/shop","Full hero remains a real shop link");
+        const banner=await hero.evaluate(node=>{
+          const rect=node.getBoundingClientRect(),section=node.closest(".opening").getBoundingClientRect();
+          return {width:rect.width,height:rect.height,sectionWidth:section.width,sectionHeight:section.height,naturalWidth:node.naturalWidth,naturalHeight:node.naturalHeight,fit:getComputedStyle(node).objectFit};
+        });
+        assert.ok(Math.abs(banner.width-banner.sectionWidth)<=2,"Hero image fills full width");
+        assert.ok(Math.abs(banner.height-banner.sectionHeight)<=2,"No extra hero panel or vertical whitespace");
+        assert.ok(Math.abs(banner.height-banner.width*banner.naturalHeight/banner.naturalWidth)<=2,"Hero preserves original image ratio");
+        assert.equal(banner.fit,"contain","Hero must not crop the artwork");
       }
       if(route==="/size-guide"){
         const option=page.locator(".size-choices details").first();
