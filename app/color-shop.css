@@ -1,7 +1,20 @@
 :root { --ink:#123984; --sun:#ffe59d; --cherry:#ad1438; --teal:#006864; --paper:#fffaf0; }
 body {background:var(--paper);color:var(--ink)}
 .atelier-nav {position:relative;z-index:5;background:var(--sun);color:var(--ink);border:0}
-.atelier-nav::before {content:"";display:block;height:10px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--sun) 0 50%) 0/20px 20px}
+.atelier-nav::after {
+  content:""; display:block; height:18px;
+  background:repeating-linear-gradient(90deg,#bc2037 0 28px,#ffebbf 28px 56px);
+  mask:linear-gradient(#000 0 0) top / 100% 6px no-repeat,
+       radial-gradient(ellipse 14px 13px at 50% 5px,#000 96%,transparent 100%) left top / 28px 18px repeat-x;
+}
+body:has(.opening) {background:#f4dfae}
+.atelier-nav {background:linear-gradient(var(--sun) calc(100% - 18px),transparent 0)}
+.color-logo img {display:block;width:auto;height:clamp(38px,4vw,54px)}
+.dk-shelf {margin-block:1.5rem;background:#fff0cc;border-radius:18px;padding:clamp(1rem,3vw,2.5rem)}
+.dk-shelf h2 {margin:0 0 1rem;color:var(--ink)}
+.dk-products {display:flex;overflow-x:auto;gap:1rem;padding:4px 4px 12px;scroll-snap-type:x proximity}
+.dk-products a {flex:0 0 clamp(145px,36vw,224px);scroll-snap-align:start;color:var(--ink);font-weight:700}
+.dk-products img {display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fffaf0;border-radius:12px;margin-bottom:.5rem}
 .color-logo,.opening .opening-copy h1 {font-family:"Estedad Variable","Vazirmatn Variable",sans-serif;font-weight:900;letter-spacing:-.065em}
 .color-logo {font-size:2.3rem;line-height:1.1;text-align:center;padding:.45rem 0}
 .color-logo small {display:block;font:900 .78rem/1 Arial,sans-serif;letter-spacing:.14em}

@@ -5,12 +5,12 @@ import { SiteFooter } from "@/components/site-footer";
 
 import { JsonLd } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
-import { getCmsHome, getCmsCategories, getCmsArticles, publicCmsImage, validatedHeroFont } from "@/lib/cms";
+import { getDigikalaCards, getCmsHome, getCmsCategories, getCmsArticles, publicCmsImage, validatedHeroFont } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [copy, categories, articles] = await Promise.all([getCmsHome(), getCmsCategories(), getCmsArticles()]);
+  const [copy, categories, articles, cards] = await Promise.all([getCmsHome(), getCmsCategories(), getCmsArticles(), getDigikalaCards()]);
   const heroDesktop = publicCmsImage(copy.hero_image) ?? "/media/color/hero.webp";
   const heroMobile = publicCmsImage(copy.hero_mobile_image) ?? heroDesktop;
   const font = validatedHeroFont(copy.hero_persian_font, copy.hero_licensed_font);
@@ -48,6 +48,12 @@ export default async function Home() {
       </section>
       <section className="pack-banner" data-edit="best_image"><img loading="lazy" src={bestImage ?? "/media/color/pack.webp"} alt=""/><div><h2 data-text="packs_heading">{copy.packs_heading ?? "پک‌های دارما"}</h2>
         <div className="format-links">{formats.filter(f=>f.count>1).map(f => <Link key={f.slug} href={"/shop/"+f.slug}>{f.name}</Link>)}<Link href="/shop/packs">همه پک‌ها</Link></div></div></section>
+      {cards.length > 0 && <section className="dk-shelf" aria-labelledby="dk-heading">
+        <h2 id="dk-heading">خرید از دیجی‌کالا</h2>
+        <div className="dk-products">{cards.map(card => <a key={card.id} href={card.url}>
+          <img loading="lazy" src={publicCmsImage(card.image)} alt=""/>{card.title}
+        </a>)}</div>
+      </section>}
       <section className="journal" data-edit="journal_image">{copy.journal_image && <img className="journal-cover" src={publicCmsImage(copy.journal_image)} alt=""/>}<h2 data-text="magazine_title">{copy.magazine_title ?? "مجله دارما"}</h2><p data-text="magazine_text">{copy.magazine_text ?? "راهنمای سایز، شناخت پارچه و مراقبت از لباس زیر"}</p>{articles.map(a => <article key={a.slug}><h3>{a.title}</h3><p>{a.summary}</p></article>)}<Link href="/magazine" data-text="journal_cta">{copy.journal_cta ?? "ورود به مجله"}</Link></section>
     </main>
     <SiteFooter />

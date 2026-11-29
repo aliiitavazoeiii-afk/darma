@@ -113,6 +113,7 @@ const editor=defineComponent({
     return ()=>h('section',{dir:'rtl',style:{width:'100%'}},[
       h('p','روی عکس یا نوشتهٔ ویترین کلیک کنید. تغییرات را با دکمهٔ ذخیرهٔ بالای صفحه منتشر کنید.'),
       h('div',{style:toolbar},[
+        h('a',{href:'/admin/content/darma_digikala',target:'_blank',rel:'noopener',style:control},'مدیریت کالاهای دیجی‌کالا'),
         h('select',{style:control,'aria-label':'بخش ویترین',value:selected.value,onChange:e=>{selected.value=e.target.value;if(selected.value==='hero_mobile_image')mobile.value=true;if(selected.value==='hero_image')mobile.value=false;}},Object.entries(names).map(([k,v])=>h('option',{value:k},v))),
         h('button',{type:'button',style:control,onClick:()=>{mobile.value=!mobile.value;if(selected.value.startsWith('hero_') && selected.value.endsWith('image'))selected.value=mobile.value?'hero_mobile_image':'hero_image';}},mobile.value?'نمای دسکتاپ':'نمای موبایل')
       ]),

@@ -95,6 +95,20 @@ export async function getCmsArticles():Promise<CmsArticle[]>{
   });
 }
 
+export async function getDigikalaCards() {
+  const rows = list(await api("/items/darma_digikala?fields=id,title,image,url,visible&filter[visible][_eq]=true&sort=sort,id&limit=-1"));
+  return rows.flatMap(row => {
+    const title = str(row.title);
+    if (!title || row.visible !== true || !isImageId(row.image) || typeof row.url !== "string") return [];
+    try {
+      const url = new URL(row.url);
+      if (!["https://www.digikala.com", "https://digikala.com"].includes(url.origin) ||
+          url.username || url.password || !/^\/product\/dkp-\d+(?:\/|$)/.test(url.pathname)) return [];
+      return [{id: Number(row.id), title, image: row.image, url: url.href}];
+    } catch { return []; }
+  });
+}
+
 export function publicCmsImage(id?:string):string|undefined {
   return isImageId(id)?"/api/media/"+id:undefined;
 }
@@ -104,12 +118,12 @@ export function publicCmsImage(id?:string):string|undefined {
 // may be served by the storefront media proxy. No direct CMS asset access in browser.
 export async function isApprovedHomepageImage(id:string):Promise<boolean>{
   if(!isImageId(id))return false;
-  const [home,categories,articles,products]=await Promise.all([
+  const [home,categories,articles,products,dkCards]=await Promise.all([
     getCmsHome(),getCmsCategories(),getCmsArticles(),
-    api("/items/darma_products?fields=image,status,verified&filter[status][_eq]=published&filter[verified][_eq]=true&limit=200")
+    api("/items/darma_products?fields=image,status,verified&filter[status][_eq]=published&filter[verified][_eq]=true&limit=200"),getDigikalaCards()
   ]);
   return [home.hero_image,home.hero_mobile_image,home.daily_image,home.best_image,home.single_image,home.fit_image,home.solid_image,home.stripes_image,home.print_image,home.journal_image,
-    ...categories.filter(c=>c.visible).map(c=>c.image),...articles.map(a=>a.image),
+    ...dkCards.map(card=>card.image),...categories.filter(c=>c.visible).map(c=>c.image),...articles.map(a=>a.image),
     ...list(products).filter(p=>p.verified===true && p.status==="published").map(p=>isImageId(p.image)?p.image:undefined)
   ].includes(id);
 }

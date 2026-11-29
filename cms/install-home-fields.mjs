@@ -35,3 +35,29 @@ for(const f of fields){
   await api('PATCH','/fields/'+collection+'/'+f.field,{meta:{group:advanced}});
 }
 console.log('DARMA_HOME_FIELDS_READY');
+
+const shelf = 'darma_digikala';
+const collections = await api('GET','/collections');
+if (!collections.some(entry => entry.collection === shelf)) {
+  await api('POST','/collections',{
+    collection:shelf, meta:{icon:'storefront',translations:translated('کالاهای دیجی‌کالا')},
+    fields:[{field:'id',type:'integer',schema:{is_primary_key:true,has_auto_increment:true},meta:{hidden:true}}]
+  });
+}
+const shelfFields = await api('GET','/fields/'+shelf);
+const definitions = [
+  {field:'title',type:'string',meta:{interface:'input',required:true,translations:translated('نام کالا')}},
+  {field:'url',type:'text',meta:{interface:'input',required:true,translations:translated('لینک صفحه کالا در دیجی‌کالا'),note:'https://www.digikala.com/product/dkp-…',validation:{_and:[{url:{_regex:'^https://(www[.])?digikala[.]com/product/dkp-[0-9]+(/|$)'}}]}}},
+  {field:'image',type:'uuid',meta:{interface:'file-image',special:['file'],required:true,translations:translated('عکس کالا')}},
+  {field:'sort',type:'integer',meta:{interface:'input',translations:translated('ترتیب نمایش')}},
+  {field:'visible',type:'boolean',schema:{default_value:false},meta:{interface:'boolean',special:['cast-boolean'],translations:translated('نمایش در فروشگاه')}}
+];
+for (const definition of definitions) {
+  if (!shelfFields.some(entry=>entry.field === definition.field)) await api('POST','/fields/'+shelf,definition);
+}
+const shelfRelations = await api('GET','/relations/'+shelf);
+if (!shelfRelations.some(entry=>entry.field === 'image')) {
+  await api('POST','/relations',{collection:shelf,field:'image',related_collection:'directus_files',schema:{on_delete:'SET NULL'}});
+}
+await api('PATCH','/collections/'+shelf,{meta:{sort_field:'sort',display_template:'{{title}}'}});
+console.log('DARMA_DIGIKALA_READY');
