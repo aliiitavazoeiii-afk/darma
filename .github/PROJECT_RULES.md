@@ -1,5 +1,7 @@
 # DARMA — immutable visual decisions
 
+**Current storefront:** Follow the owner’s UI change rule in the root AGENTS.md. The implemented atelier storefront takes precedence over earlier visual references below.
+
 Status: EDITORIAL COMPOSITION APPROVED 2026-11-05; owner directly approved a NEW visual palette on 2026-11-19 (Mocha Elegance). Do not introduce further redesigns without a new owner request.
 
 1. The LAST approved image from chat is source of truth. The repository currently documents that screenshot; the binary still requires a separate upload.

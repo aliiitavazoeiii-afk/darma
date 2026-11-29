@@ -7,7 +7,7 @@ body {background:var(--paper);color:var(--ink)}
   mask:linear-gradient(#000 0 0) top / 100% 6px no-repeat,
        radial-gradient(ellipse 14px 13px at 50% 5px,#000 96%,transparent 100%) left top / 28px 18px repeat-x;
 }
-body:has(.opening) {background:#f4dfae}
+body:has(.opening) {background:#f1f3f2}
 .atelier-nav {background:linear-gradient(var(--sun) calc(100% - 18px),transparent 0)}
 .color-logo img {display:block;width:auto;height:clamp(38px,4vw,54px)}
 .dk-shelf {margin-block:1.5rem;background:#fff0cc;border-radius:18px;padding:clamp(1rem,3vw,2.5rem)}
