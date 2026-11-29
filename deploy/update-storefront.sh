@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Run from the existing darmawear-store checkout with the fetched release SHA.
 set -euo pipefail
+repo_root=$(git rev-parse --show-toplevel)
+cd -- "$repo_root"
 rev=$(git rev-parse --verify "${1:?Supply the release commit}^{commit}")
 project=darmawear-store
 compose=(docker compose -p "$project" -f deploy/compose.fresh.yml)

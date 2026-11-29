@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+repo_root=$(git rev-parse --show-toplevel)
+cd -- "$repo_root"
 rev=$(git rev-parse --verify "${1:?release commit required}^{commit}")
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
