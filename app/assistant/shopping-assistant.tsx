@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import styles from "./assistant.module.css";
 
 function Headset({className}:{className?:string}) {
@@ -34,7 +34,7 @@ function Briefs({className}:{className:string}) {
 function Smile() { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5"/><path d="M8 14c2 4 6 4 8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><circle cx="8.5" cy="9" r="1" fill="currentColor"/><circle cx="15.5" cy="9" r="1" fill="currentColor"/></svg>; }
 type Message = {role:"user"|"assistant";text:string};
 const sizeRanges = [["M","۳۶ تا ۳۸"],["L","۳۸ تا ۴۰"],["XL","۴۰ تا ۴۲"],["2XL","۴۲ تا ۴۴"],["3XL","۴۴ تا ۴۶"]] as const;
-export function ShoppingAssistant() {
+export function ShoppingAssistant({title}:{title:ReactNode}) {
   const [name,setName]=useState("");
   const [input,setInput]=useState("");
   const [messages,setMessages]=useState<Message[]>([]);
@@ -66,7 +66,7 @@ export function ShoppingAssistant() {
   return <main className={styles.page} dir="rtl">
     <section className={styles.panel} aria-labelledby="assistant-title">
       <header className={styles.header}>
-        <div className={styles.identity}><Headset className={styles.headset}/><div><h1 id="assistant-title">مشاور خرید و راهنمای سایز</h1><span className={styles.status}>راهنمای دارما</span></div></div>
+        <div className={styles.identity}><Headset className={styles.headset}/><div>{title}<span className={styles.status}>راهنمای دارما</span></div></div>
         <Link href="/" className={styles.logo} aria-label="بازگشت به صفحه اصلی دارما"><span dir="ltr">DARMA</span><small>دارما</small></Link>
       </header>
       <div className={styles.conversation}>
