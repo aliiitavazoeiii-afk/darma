@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getCmsHome } from "@/lib/cms";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = seoMetadata({
   title: "درباره برند دارما",
   description: "با برند دارما و رویکرد آن به معرفی دقیق مدل‌ها، سایزها و بسته‌بندی لباس زیر زنانه آشنا شوید.",

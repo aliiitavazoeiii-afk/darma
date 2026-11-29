@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getCmsHome } from "@/lib/cms";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = seoMetadata({
   title: "تماس با دارما",
   description: "راه‌های ارتباط با برند لباس زیر زنانه دارما. اطلاعات رسمی تماس پس از تأیید منتشر می‌شود.",

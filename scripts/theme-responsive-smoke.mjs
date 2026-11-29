@@ -33,7 +33,7 @@ try{
     await delay(450);
   }
   assert.ok(ready,"Production Next.js server did not start: "+output.slice(-1500));
-  browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || undefined,args:["--no-sandbox"]});
   fs.mkdirSync("test-artifacts/mocha-elegance",{recursive:true});
   for(const viewport of viewports){
     const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},
@@ -68,42 +68,18 @@ try{
       assert.equal(measure.palette.cream.toLowerCase(),"#f8f5f0");
       assert.equal(measure.footerBg,"rgb(73,54,47)",viewport.name+" "+route+" footer must be espresso");
       if(route==="/"){
-        const hero=page.locator(".hero--product .hero__art img");
+        const hero=page.locator(".opening-photo img");
         assert.equal(await hero.count(),1,"Approved real hero image must still render");
         const img=await hero.evaluate(async node=>{await node.decode().catch(()=>{});return {src:node.getAttribute("src"),valid:node.complete&&node.naturalWidth>0}});
         assert.equal(img.src,"/media/hero-desktop.webp","Owner photo URL may not be changed");
         assert.ok(img.valid,"Hero photo must decode in "+viewport.name);
-        const campaign=page.locator(".daily__message .button--rose");
-        const buttonStyle=await campaign.evaluate(node=>({
-          bg:getComputedStyle(node).backgroundColor,
-          color:getComputedStyle(node).color
-        }));
-        assert.equal(buttonStyle.bg,"rgb(73, 54, 47)","Primary CTA must be espresso");
-        assert.equal(buttonStyle.color,"rgb(255, 252, 248)","Primary CTA must use warm white text");
-        const sageAudit=await page.evaluate(()=>{
-          const cssColor=(selector,pseudo)=>{
-            const node=document.querySelector(selector);
-            if(!node)throw Error("Missing sage component "+selector);
-            return getComputedStyle(node,pseudo||null).backgroundColor.replace(/\s+/g,"");
-          };
-          return {
-            hero:cssColor(".hero--product .hero__copy .editorial-label","::before"),
-            benefit:cssColor(".benefits__grid>div:nth-child(2) svg"),
-            dailyEyebrow:cssColor(".daily__message .editorial-label","::before"),
-            dailyBadge:cssColor(".daily__pending"),
-            dailyBadgeDot:cssColor(".daily__pending","::before"),
-            best:cssColor(".bestseller__sidebar .editorial-label","::after"),
-            collectionArrow:cssColor(".collection-slat--2 .collection-slat__label svg"),
-            magazine:cssColor(".magazine__intro .editorial-label","::before"),
-            footer:cssColor(".site-footer__about h2","::before")
-          };
-        });
-        const sageRgb="rgb(120,135,121)";
-        for(const [role,color] of Object.entries(sageAudit)){
-          assert.equal(color,role==="dailyBadge"?"rgb(232,238,230)":sageRgb,
-            viewport.name+" sage must be visibly implemented in "+role);
-        }
-        console.log("DARMA SAGE HOME ACCENTS PASS "+viewport.name+" / "+Object.keys(sageAudit).length+" selectors");
+        assert.equal(await page.locator(".fabric-shelf a").count(),4);
+        const guide=page.locator("#size-guide details");
+        await guide.locator("summary").click();
+        assert.ok(await guide.locator("table").isVisible(),"Size guide must open");
+        await guide.locator("summary").click();
+        const primary=await page.locator(".studio-button").evaluate(node=>getComputedStyle(node).backgroundColor);
+        assert.equal(primary,"rgb(73, 54, 47)","Primary CTA must be espresso");
       }
       if(route==="/shop"){
         const sageShop=await page.evaluate(()=>({

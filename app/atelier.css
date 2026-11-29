@@ -1,0 +1,73 @@
+body { font-family:"Vazirmatn Variable",Tahoma,sans-serif; }
+.atelier-nav { background:var(--brand-cream); border-bottom:1px solid var(--brand-mocha); color:var(--brand-espresso); }
+.atelier-nav__row,.atelier { width:min(92%,1480px); margin:auto; }
+.atelier-nav__row { display:flex; justify-content:space-between; align-items:center; min-height:78px; gap:1.5rem; }
+.wordmark { font:italic 3.4rem/.95 Georgia,serif; letter-spacing:-.09em; direction:ltr; display:inline-block; }
+.wordmark span,.opening-copy em { color:var(--brand-sage-ink); }
+.atelier-nav nav,.atelier-footer nav { display:flex; gap:clamp(1rem,3vw,3rem); align-items:center; }
+.atelier-nav a:not(.wordmark),.atelier-footer nav a { font-size:.94rem; padding-block:.6rem; }
+.nav-contact { border-bottom:1px solid currentColor; }
+.atelier a:hover,.atelier-nav a:hover,.atelier-footer a:hover { text-decoration:underline; text-underline-offset:.3em; }
+.opening { min-height:0; background:transparent; display:grid; grid-template-columns: .85fr 1.15fr; gap:clamp(1.5rem,4vw,5rem); align-items:center; padding-block:clamp(1.3rem,3vw,3.5rem); }
+.opening .opening-copy { display:block; width:auto; min-width:0; text-align:right; padding:1rem clamp(0rem,2vw,2rem); color:var(--brand-espresso); }
+.kicker,.fabric-caption span { display:inline-block; direction:ltr; font:600 .8rem/1.5 Arial,sans-serif; letter-spacing:.16em; }
+.kicker { color:var(--brand-sage-ink); }
+.opening-copy h1 { font-size:clamp(3.8rem,6.3vw,7rem); line-height:1.18; font-weight:760; letter-spacing:-.066em; margin:1.2rem 0; }
+.opening-copy em { font-style:normal; }
+.opening .opening-copy p { font-size:1.08rem; line-height:2; max-width:35ch; margin:1rem 0 1.8rem; color:var(--brand-muted); }
+.opening-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.3rem; }
+.opening-actions a:last-child,.section-heading>a,.journal>a,.atelier-feature a { text-decoration:underline; text-underline-offset:.42em; }
+.studio-button { display:inline-flex; padding:.85rem 1.8rem; background:var(--brand-espresso); color:var(--brand-white); border-radius:100px; font-weight:600; }
+.opening-photo { position:relative; margin:0; overflow:hidden; border-radius:5px 5px clamp(4rem,8vw,10rem) 5px; height:clamp(360px,36vw,560px); background:var(--brand-mocha); }
+.opening-photo picture,.opening-photo img,.fabric-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.opening-photo img { object-position:81% center; }
+.opening-photo figcaption { position:absolute; direction:ltr; bottom:6%; left:5%; display:flex; flex-direction:column; align-items:center; color:var(--brand-espresso); }
+.opening-photo figcaption span { font:italic clamp(2rem,4vw,4rem)/1 Georgia,serif; letter-spacing:-.09em; }
+.opening-photo figcaption small { font:.75rem/2 Arial,sans-serif; letter-spacing:.17em; }
+.fabric-section,.journal { border-top:1px solid var(--brand-mocha); padding-block:clamp(2rem,4vw,4rem); }
+.section-heading { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1.5rem; }
+.atelier h2 { font-size:clamp(1.8rem,3.3vw,3.7rem); margin:.4rem 0 0; letter-spacing:-.045em; line-height:1.4; }
+.fabric-shelf { display:grid; grid-template-columns:1.25fr 1fr 1fr .85fr; gap:clamp(.7rem,1.5vw,1.6rem); }
+.fabric-image { aspect-ratio:1.32; overflow:hidden; border-radius:4px; }
+.fabric-image img { transition:transform .35s ease; }
+.fabric:hover img { transform:scale(1.035); }
+.fabric-packs img[src="/media/jersey.webp"] { filter:grayscale(1) brightness(.54); object-position:left; }
+.fabric-caption { display:flex; justify-content:space-between; gap:.4rem; align-items:baseline; flex-wrap:wrap; padding:.85rem 0; border-bottom:1px solid var(--brand-mocha); }
+.fabric-caption strong { font-size:1.15rem; }
+.fabric-caption span { color:var(--brand-muted); font-size:.75rem; }
+.fit-panel,.atelier-feature { padding:clamp(1.4rem,4vw,4rem); display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; margin:1.5rem 0 3rem; }
+.fit-panel { background:var(--brand-sage-pale); color:var(--brand-sage-ink); }
+.fit-panel p { margin:.75rem 0; }
+.fit-panel details { border-block:1px solid var(--brand-sage); }
+.fit-panel summary { cursor:pointer; padding:1.15rem .25rem; font-weight:650; }
+.fit-panel table { border-collapse:collapse; width:100%; margin-bottom:1rem; text-align:center; }
+.fit-panel th,.fit-panel td { padding:.4rem; border-bottom:1px solid var(--brand-sage); }
+.atelier-feature { background:var(--brand-white); }
+.atelier-feature img { width:100%; max-height:25rem; object-fit:cover; }
+.journal a { display:inline-block; margin-top:1.25rem; }
+.atelier-footer { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:3rem 4%; background:var(--brand-espresso); color:var(--brand-white); }
+.atelier-footer p { margin:1rem 0 0; max-width:50ch; }
+.inner-shell .inner-hero { border-radius:0 0 0 4rem; }
+.inner-shell .collection-link,.inner-shell .article-topic { border-radius:0; box-shadow:none; }
+@media(max-width:760px) {
+ .atelier-nav__row { gap:.2rem .8rem; flex-wrap:wrap; padding-top:.65rem; }
+ .atelier-nav nav { order:3; width:100%; justify-content:space-between; gap:.45rem; border-top:1px solid var(--brand-mocha); }
+ .atelier-nav .wordmark { font-size:2.7rem; }
+ .opening { grid-template-columns:1fr; gap:1rem; }
+ .opening .opening-copy { padding:.6rem 0; }
+ .opening-copy h1 { font-size:clamp(3.3rem,9vw,4.6rem); margin:.6rem 0; }
+ .opening-copy h1 br { display:none; }
+ .opening .opening-copy p { margin:.5rem 0 1rem; max-width:100%; }
+ .opening-photo { height:clamp(225px,57vw,380px); }
+ .fabric-shelf { grid-template-columns:1fr 1fr; }
+ .fit-panel,.atelier-feature { grid-template-columns:1fr; gap:1rem; }
+ .atelier-footer { align-items:flex-start; flex-direction:column; }
+}
+@media(prefers-reduced-motion:reduce) { .fabric-image img { transition:none; } }
+.inner-shell .inner-hero { background:var(--brand-sage-pale); color:var(--brand-espresso); padding-block:clamp(2.2rem,5vw,4.5rem); }
+.inner-shell .inner-hero p { color:var(--brand-sage-ink); font-size:1rem; }
+.inner-hero .editorial-label { font:600 .8rem/1.5 Arial,sans-serif; letter-spacing:.16em; }
+.inner-shell .collection-link { background:var(--brand-white); color:var(--brand-espresso); padding:0 0 1rem; min-height:0; }
+.collection-link .shop-swatch { width:100%; aspect-ratio:1.6; object-fit:cover; margin-bottom:.75rem; }
+.collection-link strong,.collection-link small { margin-inline:1rem; }
+.inner-shell .collection-link:hover strong { color:var(--brand-sage-ink); }

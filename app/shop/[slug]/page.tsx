@@ -10,6 +10,8 @@ import { SiteFooter } from "@/components/site-footer";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return collections.map((collection) => ({ slug: collection.slug }));
 }
