@@ -19,7 +19,7 @@ try{
     await pause(500);
   }
   assert(started,"Next start failed: "+logs.slice(-2500));
-  for(const route of ["/","/shop","/shop/packs","/magazine","/about","/contact"]){
+  for(const route of ["/","/shop","/shop/packs","/magazine","/about","/contact","/assistant"]){
     const r=await read(route);
     assert(r.status===200,route+" must respond 200");
     assert(/<html[^>]*lang="fa"[^>]*dir="rtl"/.test(r.html),route+" must render fa RTL");
