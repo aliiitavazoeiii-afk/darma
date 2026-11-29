@@ -21,7 +21,7 @@ const viewports=[
   {name:"tablet",width:768,height:1024},
   {name:"desktop",width:1440,height:900}
 ];
-const pages=["/","/shop","/shop/packs","/magazine","/about","/contact","/offers","/size-guide","/shop/striped","/shop/printed","/shop/single","/shop/pack-3","/shop/pack-4","/shop/pack-5"];
+const pages=["/","/shop","/shop/packs","/magazine","/about","/contact","/offers","/size-guide","/assistant","/shop/striped","/shop/printed","/shop/single","/shop/pack-3","/shop/pack-4","/shop/pack-5"];
 let browser;
 try{
   let ready=false;
@@ -66,7 +66,7 @@ try{
       assert.equal(measure.palette.mocha.toLowerCase(),"#c7ad96");
       assert.equal(measure.palette.sage.toLowerCase(),"#788779");
       assert.equal(measure.palette.cream.toLowerCase(),"#f8f5f0");
-      assert.equal(measure.footerBg,"rgb(18,57,132)",viewport.name+" "+route+" footer must use brand blue");
+      if(route!=="/assistant") assert.equal(measure.footerBg,"rgb(18,57,132)",viewport.name+" "+route+" footer must use brand blue");
       if(route==="/"){
         const hero=page.locator(".opening-photo img");
         assert.equal(await hero.count(),1,"Approved real hero image must still render");
@@ -92,7 +92,7 @@ try{
         assert.equal(fitState.width,1,"Label remains accessible but visually hidden");
         assert.equal(fitState.restored,"static","Removing the artwork restores the fallback label");
         assert.deepEqual(fitState.otherPositions,["static","static"],"Other quick card labels remain unchanged");
-        assert.equal(await fit.getAttribute("href"),"/size-guide");
+        assert.equal(await fit.getAttribute("href"),"/assistant");
         await page.locator(".model-menu summary").click();
         assert.ok(await page.locator(".model-menu a[href='/shop/pack-4']").isVisible());
         const menu=page.locator(".model-menu[open] div");
@@ -123,6 +123,19 @@ try{
         assert.ok(Math.abs(banner.height-banner.sectionHeight)<=2,"No extra hero panel or vertical whitespace");
         assert.ok(Math.abs(banner.height-banner.width*banner.naturalHeight/banner.naturalWidth)<=2,"Hero preserves original image ratio");
         assert.equal(banner.fit,"contain","Hero must not crop the artwork");
+      }
+      if(route==="/assistant"){
+        const name=page.getByRole("textbox",{name:"اسم شما"});
+        await page.evaluate(()=>document.fonts.ready);
+        await page.screenshot({path:"test-artifacts/mocha-elegance/"+viewport.name+"-assistant.png",fullPage:true,animations:"disabled"});
+        await name.fill("سارا");
+        await page.getByRole("button",{name:"ارسال",exact:true}).click();
+        await page.getByRole("log").getByText("سارا عزیز،",{exact:false}).waitFor();
+        await page.getByRole("button",{name:"راهنمای سایز",exact:true}).click();
+        await page.getByRole("button",{name:"۳۶ تا ۳۸",exact:true}).click();
+        await page.getByRole("log").getByText("طبق جدول دارما، سایز متناظر M است.",{exact:false}).waitFor();
+        await page.getByRole("button",{name:"شروع دوباره",exact:true}).click();
+        await name.waitFor();
       }
       if(route==="/size-guide"){
         const option=page.locator(".size-choices details").first();
