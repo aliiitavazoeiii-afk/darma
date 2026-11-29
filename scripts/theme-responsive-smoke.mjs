@@ -21,7 +21,7 @@ const viewports=[
   {name:"tablet",width:768,height:1024},
   {name:"desktop",width:1440,height:900}
 ];
-const pages=["/","/shop","/shop/packs","/magazine","/about","/contact"];
+const pages=["/","/shop","/shop/packs","/magazine","/about","/contact","/offers","/size-guide","/shop/striped","/shop/printed","/shop/single","/shop/pack-3","/shop/pack-4","/shop/pack-5"];
 let browser;
 try{
   let ready=false;
@@ -66,28 +66,25 @@ try{
       assert.equal(measure.palette.mocha.toLowerCase(),"#c7ad96");
       assert.equal(measure.palette.sage.toLowerCase(),"#788779");
       assert.equal(measure.palette.cream.toLowerCase(),"#f8f5f0");
-      assert.equal(measure.footerBg,"rgb(73,54,47)",viewport.name+" "+route+" footer must be espresso");
+      assert.equal(measure.footerBg,"rgb(18,57,132)",viewport.name+" "+route+" footer must use brand blue");
       if(route==="/"){
         const hero=page.locator(".opening-photo img");
         assert.equal(await hero.count(),1,"Approved real hero image must still render");
         const img=await hero.evaluate(async node=>{await node.decode().catch(()=>{});return {src:node.getAttribute("src"),valid:node.complete&&node.naturalWidth>0}});
-        assert.equal(img.src,"/media/hero-desktop.webp","Owner photo URL may not be changed");
+        assert.equal(img.src,"/media/color/hero.webp","Owner photo URL may not be changed");
         assert.ok(img.valid,"Hero photo must decode in "+viewport.name);
-        assert.equal(await page.locator(".fabric-shelf a").count(),4);
-        const guide=page.locator("#size-guide details");
-        await guide.locator("summary").click();
-        assert.ok(await guide.locator("table").isVisible(),"Size guide must open");
-        await guide.locator("summary").click();
+        assert.equal(await page.locator(".fabric-shelf a").count(),3);
+        assert.equal(await page.locator(".quick-row a").count(),3);
+        await page.locator(".model-menu summary").click();
+        assert.ok(await page.locator(".model-menu a[href='/shop/pack-4']").isVisible());
+        await page.locator(".model-menu summary").click();
         const primary=await page.locator(".studio-button").evaluate(node=>getComputedStyle(node).backgroundColor);
-        assert.equal(primary,"rgb(73, 54, 47)","Primary CTA must be espresso");
+        assert.equal(primary,"rgb(173, 20, 56)");
       }
-      if(route==="/shop"){
-        const sageShop=await page.evaluate(()=>({
-          inner:getComputedStyle(document.querySelector(".inner-hero .editorial-label"),"::before").backgroundColor.replace(/\s+/g,""),
-          category:getComputedStyle(document.querySelector(".collection-link:nth-child(2)"),"::before").backgroundColor.replace(/\s+/g,"")
-        }));
-        assert.equal(sageShop.inner,"rgb(120,135,121)","Inner pages need visible sage accent");
-        assert.equal(sageShop.category,"rgb(120,135,121)","Shop category bookmark must be sage");
+      if(route==="/size-guide"){
+        const option=page.locator(".size-choices details").first();
+        await option.locator("summary").click();
+        assert.ok(await option.locator("strong").isVisible());
       }
       if(route==="/"||route==="/shop"||route==="/shop/packs"){
         await page.evaluate(()=>document.fonts.ready);

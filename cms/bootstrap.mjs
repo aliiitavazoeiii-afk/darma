@@ -217,6 +217,8 @@ if(!rows.some(row=>row && row.id != null)) {
 } else console.log("KEEP homepage copy/imagery (already set by editor)");
 
 const categories=[
+  ["striped","راه‌راه","STRIPES","مدل‌های راه‌راه دارما"],
+  ["printed","چاپی","PRINTS","مدل‌های چاپی دارما"],
   ["lace","مدل‌های توری","LACE EDIT","مدل‌های توری دارما"],
   ["everyday","مدل‌های ساده","EVERYDAY","مدل‌های ساده دارما"],
   ["packs","پک‌های اقتصادی","THE EDIT","پک‌های چندعددی دارما"],

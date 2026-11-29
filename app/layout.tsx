@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@/app/theme-tokens.css";
 import "@/app/globals.css";
 import "@/app/atelier.css";
+import "@/app/color-shop.css";
 import "@/app/hero-font-imports";
 import { SITE_LIVE, SITE_URL } from "@/lib/site";
 

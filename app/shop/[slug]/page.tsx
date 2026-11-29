@@ -1,3 +1,4 @@
+import { formats } from "@/lib/shop-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,7 +37,12 @@ export default async function CollectionPage({ params }: Props) {
   const editor=editorCategories.find(c=>c.slug===slug&&c.visible);
   const label=editor?.name??collection.name;
   const description=editor?.description??collection.description;
-  const matches=products.filter(p=>p.categorySlug===slug);
+  const format = formats.find(f => f.slug === slug);
+  const matches = products.flatMap(p => {
+    if (!format && slug !== "packs") return p.categorySlug === slug ? [p] : [];
+    const variants = p.variants.filter(v => format ? v.packCount === format.count : v.packCount > 1);
+    return variants.length ? [{...p, variants}] : [];
+  });
   return (
     <>
       <SiteHeader />
@@ -53,13 +59,13 @@ export default async function CollectionPage({ params }: Props) {
           <h2>جزئیات مجموعه</h2>
           {matches.length>0 ? <div className="darma-product-grid">
             {matches.map(p=>(
-              <Link key={p.slug} className="darma-product-tile" href={"/product/"+p.slug}>
+              <Link key={p.slug} className="darma-product-tile" href={"/product/"+p.slug+"?sku="+encodeURIComponent(p.variants.reduce((a,b) => a.priceIrr <= b.priceIrr ? a : b).sku)}>
                 {p.image&&<img src={p.image} alt={p.title} loading="lazy" decoding="async"/>}
                 <strong>{p.title}</strong>
                 <span>{new Intl.NumberFormat("fa-IR").format(Math.min(...p.variants.map(v=>v.priceIrr))/10)} تومان</span>
               </Link>
             ))}
-          </div> : <p className="note-panel">برای این مجموعه هنوز محصول تأییدشده‌ای منتشر نشده است؛ قیمت یا موجودی فرضی نمایش داده نمی‌شود.</p>}
+          </div> : <p className="note-panel">هنوز محصولی در این بخش منتشر نشده است.</p>}
           <Link className="button button--dark-outline" href="/shop">بازگشت به مجموعه‌ها</Link>
         </div>
       </main>

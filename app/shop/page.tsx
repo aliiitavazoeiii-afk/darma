@@ -1,7 +1,7 @@
-import { collectionSwatches } from "@/lib/collection-swatches";
+import { formats, patterns } from "@/lib/shop-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { collections } from "@/lib/catalog";
+
 import { seoMetadata } from "@/lib/metadata";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -21,10 +21,10 @@ export default async function ShopPage() {
   const [copy,editorCategories,products]=await Promise.all([
     getCmsHome(),getCmsCategories(),getCmsPublishedProducts()
   ]);
-  const shownCollections = collections.flatMap(c => {
+  const shownCollections = patterns.flatMap(c => {
     const editor = editorCategories.find(item => item.slug === c.slug);
     if (editor && !editor.visible) return [];
-    return [{...c, name: editor?.name ?? c.name, image: publicCmsImage(editor?.image) ?? collectionSwatches[c.slug]}];
+    return [{...c, name: c.name, image: publicCmsImage(editor?.image) ?? "/media/color/"+c.photo+".webp"}];
   });
   return (
     <>
@@ -37,11 +37,12 @@ export default async function ShopPage() {
         </header>
         <div className="inner-body">
           <div className="inner-breadcrumbs"><Link href="/">خانه</Link><span>/</span><span>فروشگاه</span></div>
+          <h2>مدل‌ها بر اساس تعداد</h2><div className="format-links">{formats.map(f => <Link key={f.slug} href={"/shop/"+f.slug}>{f.name}</Link>)}</div>
           <h2>مجموعه‌ها</h2>
           <div className="collection-links">
             {shownCollections.map((collection) => (
               <Link href={"/shop/" + collection.slug} className="collection-link" key={collection.slug}>
-                <img className="shop-swatch" src={collection.image} alt="" loading="lazy"/><strong>{collection.name}</strong><small>{collection.eyebrow}</small>
+                <img className="shop-swatch" src={collection.image} alt="" loading="lazy"/><strong>{collection.name}</strong><small></small>
               </Link>
             ))}
           </div>
