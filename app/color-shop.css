@@ -88,3 +88,7 @@ body:has(.opening) {background:#f1f3f2}
 .opening .opening-banner-link {display:block;}
 .opening .opening-banner-link:focus-visible {outline:3px solid var(--ink);outline-offset:-4px;}
 .opening .opening-photo picture,.opening .opening-photo img {display:block;width:100%;height:auto;object-fit:contain;object-position:center;}
+
+/* Owner-approved: uploaded size-guide artwork already includes its own title.
+   Keep the editable label as the link's accessible name and show it on the fallback. */
+.quick.fit:has(> img) > b[data-text="fit_label"] {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}

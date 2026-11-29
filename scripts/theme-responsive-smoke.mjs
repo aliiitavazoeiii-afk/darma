@@ -75,6 +75,24 @@ try{
         assert.ok(img.valid,"Hero photo must decode in "+viewport.name);
         assert.equal(await page.locator(".fabric-shelf a").count(),3);
         assert.equal(await page.locator(".quick-row a").count(),3);
+        const fit=page.locator(".quick.fit");
+        const fitState=await fit.evaluate(node=>{
+          const label=node.querySelector('b[data-text="fit_label"]');
+          const other=[...node.parentElement.querySelectorAll('.quick:not(.fit) > b')];
+          const original=getComputedStyle(label).position;
+          const image=document.createElement("img");image.alt="";image.src="/media/color/hero.webp";node.prepend(image);
+          const clipped=getComputedStyle(label).clipPath;
+          const width=label.getBoundingClientRect().width;
+          const otherPositions=other.map(x=>getComputedStyle(x).position);
+          image.remove();
+          return {original,clipped,width,otherPositions,restored:getComputedStyle(label).position};
+        });
+        assert.equal(fitState.original,"static","Size-guide fallback label remains visible");
+        assert.equal(fitState.clipped,"inset(50%)","Uploaded size-guide image must not have a duplicate visible label");
+        assert.equal(fitState.width,1,"Label remains accessible but visually hidden");
+        assert.equal(fitState.restored,"static","Removing the artwork restores the fallback label");
+        assert.deepEqual(fitState.otherPositions,["static","static"],"Other quick card labels remain unchanged");
+        assert.equal(await fit.getAttribute("href"),"/size-guide");
         await page.locator(".model-menu summary").click();
         assert.ok(await page.locator(".model-menu a[href='/shop/pack-4']").isVisible());
         const menu=page.locator(".model-menu[open] div");
