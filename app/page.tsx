@@ -40,7 +40,7 @@ export default async function Home() {
       <nav className="quick-row" aria-label="انتخاب سریع">
         <Link data-edit="single_image" className="quick single" href="/shop/single"><img src={publicCmsImage(copy.single_image) ?? "/media/color/single.webp"} alt=""/><b data-text="single_label">{copy.single_label ?? "مدل‌های تکی"}</b></Link>
         <Link data-edit="daily_image" className="quick deal" href="/offers">{dailyImage && <img src={dailyImage} alt=""/>}<i hidden={!!dailyImage} aria-hidden="true">٪</i><b data-text="discount_label">{copy.discount_label ?? "تخفیف امروز"}</b></Link>
-        <Link data-edit="fit_image" className="quick fit" href="/size-guide">{copy.fit_image && <img src={publicCmsImage(copy.fit_image)} alt=""/>}<i hidden={!!copy.fit_image} aria-hidden="true">M · L · XL</i><b data-text="fit_label">{copy.fit_label ?? "راهنمای انتخاب سایز"}</b></Link>
+        <Link data-edit="fit_image" className="quick fit" href="/assistant">{copy.fit_image && <img src={publicCmsImage(copy.fit_image)} alt=""/>}<i hidden={!!copy.fit_image} aria-hidden="true">M · L · XL</i><b data-text="fit_label">{copy.fit_label ?? "راهنمای انتخاب سایز"}</b></Link>
       </nav>
       <section className="pattern-section" id="collections"><h2 data-text="patterns_heading">{copy.patterns_heading ?? "مجموعه‌ها"}</h2>
         <div className="fabric-shelf">{patterns.map(p => {
