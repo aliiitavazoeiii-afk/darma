@@ -77,6 +77,22 @@ try{
         assert.equal(await page.locator(".quick-row a").count(),3);
         await page.locator(".model-menu summary").click();
         assert.ok(await page.locator(".model-menu a[href='/shop/pack-4']").isVisible());
+        const menu=page.locator(".model-menu[open] div");
+        const layering=await menu.evaluate(node=>{
+          const rect=node.getBoundingClientRect(),header=node.closest(".atelier-nav");
+          const stripeY=header.getBoundingClientRect().bottom-9;
+          const stripeX=rect.left+rect.width/2;
+          const overlaps=stripeY>rect.top&&stripeY<rect.bottom;
+          return {overlaps,menuOnTop:!overlaps||node.contains(document.elementFromPoint(stripeX,stripeY)),
+            rowZ:Number(getComputedStyle(header.querySelector(".atelier-nav__row")).zIndex),
+            stripeZ:Number(getComputedStyle(header,"::after").zIndex)};
+        });
+        assert.ok(layering.rowZ>layering.stripeZ&&layering.menuOnTop,"Menu must paint above the decorative header stripe");
+        for(const link of await menu.locator("a").all()){
+          await link.click({trial:true});
+        }
+        const logoHeight=await page.locator(".color-logo img").evaluate(node=>node.getBoundingClientRect().height);
+        assert.ok(Math.abs(logoHeight-Math.max(44,Math.min(63,viewport.width*.046)))<1,"Logo must render at the approved larger responsive size");
         await page.locator(".model-menu summary").click();
         assert.equal(await page.locator(".opening .opening-copy").count(),0,"No separate yellow text panel");
         assert.equal(await page.locator(".opening .studio-button").count(),0,"No separate hero CTA");
