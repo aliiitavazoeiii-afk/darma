@@ -134,6 +134,18 @@ try{
         await page.getByRole("button",{name:"راهنمای سایز",exact:true}).click();
         await page.getByRole("button",{name:"۳۶ تا ۳۸",exact:true}).click();
         await page.getByRole("log").getByText("طبق جدول دارما، سایز متناظر M است.",{exact:false}).waitFor();
+        const message=page.getByRole("textbox",{name:"پیام شما"});
+        await message.fill("سلام");
+        await page.getByRole("button",{name:"انتخاب ایموجی"}).click();
+        await page.getByRole("button",{name:"😊",exact:true}).click();
+        assert.ok((await message.inputValue()).includes("😊"));
+        await page.route("**/api/assistant",async route=>{
+          const payload=route.request().postDataJSON();
+          assert.ok(payload.messages.at(-1).content.includes("😊"));
+          await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({answer:"سلام سارا، چطور کمکت کنم؟ 😊"})});
+        });
+        await message.press("Enter");
+        await page.getByRole("log").getByText("سلام سارا، چطور کمکت کنم؟ 😊",{exact:true}).waitFor();
         await page.getByRole("button",{name:"شروع دوباره",exact:true}).click();
         await name.waitFor();
       }

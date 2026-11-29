@@ -24,8 +24,8 @@
 .patternC{right:-30px;top:43%;transform:rotate(-18deg)}
 .patternD{right:-52px;top:78%;transform:rotate(-18deg)}
 .composer{position:relative;display:flex;align-items:center;background:#fffcf8;border:1px solid #d6cbbd;border-radius:999px;box-shadow:0 7px 15px #49362f12;padding:6px;min-height:58px;gap:8px;flex-shrink:0}
-.composer input{border:0;background:transparent;outline:none;flex:1;min-width:0;padding:10px 12px;color:#231f1c;font-size:1rem}
-.composer input::placeholder{color:#766d66;opacity:1}
+.composer textarea{border:0;background:transparent;outline:none;flex:1;min-width:0;padding:10px 12px;color:#231f1c;font-size:1rem}
+.composer textarea::placeholder{color:#766d66;opacity:1}
 .composer:focus-within{outline:2px solid #415343;outline-offset:3px}
 .smile{order:2;width:26px;height:26px;color:#766d66;margin-inline-end:10px;display:grid;place-items:center}
 .smile svg{width:100%;height:100%}
@@ -39,5 +39,15 @@
 .actions{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
 .actions button,.actions a{font:inherit;font-size:.85rem;padding:9px 14px;border:1px solid #c9c7b9;background:#fffcf8;color:#365c49;border-radius:999px;cursor:pointer;min-height:42px;display:inline-flex;align-items:center}
 .actions button:hover,.actions a:hover{background:#e4e9df}
-@media(max-width:600px){.page{padding:8px}.panel{height:calc(100dvh - 16px);min-height:400px;border-radius:22px;padding:16px;gap:10px}.header{gap:8px}.headset{width:32px;height:32px}.identity{gap:6px}.welcome{padding-bottom:12px}.avatarWrap{margin-bottom:14px}.patternA,.patternB,.patternC,.patternD{opacity:.65}.composer{min-height:54px}.send{width:42px;height:42px}.composer input{padding:8px 4px;font-size:16px}.smile{width:22px;height:22px;margin-inline-end:5px}}
+@media(max-width:600px){.page{padding:8px}.panel{height:calc(100dvh - 16px);min-height:400px;border-radius:22px;padding:16px;gap:10px}.header{gap:8px}.headset{width:32px;height:32px}.identity{gap:6px}.welcome{padding-bottom:12px}.avatarWrap{margin-bottom:14px}.patternA,.patternB,.patternC,.patternD{opacity:.65}.composer{min-height:54px}.send{width:42px;height:42px}.composer textarea{padding:8px 4px;font-size:16px}.smile{width:22px;height:22px;margin-inline-end:5px}}
 @media(max-height:500px){.panel{height:auto;min-height:400px}.conversation{min-height:260px}}
+
+.composer textarea{resize:none;min-height:42px;max-height:128px;line-height:1.55;overflow-y:auto;font-family:inherit}
+.composer textarea:focus-visible{outline:none}
+.smile{border:0;background:transparent;padding:0;cursor:pointer;flex-shrink:0}
+.smile:disabled,.send:disabled{opacity:.5;cursor:default}
+.emojiPicker{position:absolute;z-index:5;bottom:calc(100% + 10px);inset-inline-end:0;width:min(290px,100%);display:grid;grid-template-columns:repeat(6,1fr);padding:10px;gap:4px;background:#fffcf8;border:1px solid #d6cbbd;border-radius:18px;box-shadow:0 6px 20px #49362f22}
+.emojiPicker button{background:transparent;border:0;border-radius:8px;cursor:pointer;font-size:1.35rem;min-height:38px;padding:2px}
+.emojiPicker button:hover{background:#e4e9df}
+.error{align-self:flex-start;background:#f0e8de;color:#793328;padding:10px 14px;border-radius:12px;margin:0;font-size:.88rem}
+.privacy{display:block;color:#766d66;font-size:.72rem;text-align:center;line-height:1.5;flex-shrink:0}
