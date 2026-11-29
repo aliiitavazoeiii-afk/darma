@@ -126,9 +126,9 @@ try{
       }
       if(route==="/assistant"){
         const name=page.getByRole("textbox",{name:"اسم شما"});
-        await name.fill("سارا");
         await page.evaluate(()=>document.fonts.ready);
         await page.screenshot({path:"test-artifacts/mocha-elegance/"+viewport.name+"-assistant.png",fullPage:true,animations:"disabled"});
+        await name.fill("سارا");
         await page.getByRole("button",{name:"ارسال",exact:true}).click();
         await page.getByRole("log").getByText("سارا عزیز،",{exact:false}).waitFor();
         await page.getByRole("button",{name:"راهنمای سایز",exact:true}).click();
