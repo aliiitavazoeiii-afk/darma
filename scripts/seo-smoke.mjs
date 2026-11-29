@@ -29,6 +29,8 @@ try{
     assert(canonical && /href="https:\/\/darmawear\.ir(?:\/[^"]*)?"/.test(canonical),route+" canonical missing: "+String(canonical));
     assert(/name="robots"[^>]*content="[^"]*noindex/.test(r.html),route+" must be noindex in staging");
   }
+  if(!process.env.OPENAI_API_KEY){const unavailable=await fetch(origin+"/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"سلام"}]})});
+  assert(unavailable.status===503,"Assistant must report missing API configuration safely");}
   const home=await read("/");
   assert(/data-hero-font="original"/.test(home.html),"Default Persian hero font must retain the current design when no selection exists");
   const unknownFont=await read("/api/font/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
