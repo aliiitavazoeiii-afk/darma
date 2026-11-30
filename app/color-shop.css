@@ -29,6 +29,10 @@ body:has(.opening) {background:#f1f3f2}
   .header-links > a,.header-links summary {display:grid;align-items:center;min-height:44px;text-align:center;white-space:nowrap}
   .atelier-nav nav.header-links > a {padding:.2rem}
 }
+.atelier-nav nav.header-links > .header-contact {
+  padding:.35rem clamp(.55rem,1.5vw,1.2rem);border-radius:999px;
+  color:var(--ink);border:1px solid currentColor;background:var(--paper);
+}
 .dk-shelf {margin-block:1.5rem;background:#fff0cc;border-radius:18px;padding:clamp(1rem,3vw,2.5rem)}
 .dk-shelf h2 {margin:0 0 1rem;color:var(--ink)}
 .dk-products {display:flex;overflow-x:auto;gap:1rem;padding:4px 4px 12px;scroll-snap-type:x proximity}

@@ -18,9 +18,9 @@ export function SiteHeader() {
         <Link href="/" className="color-logo" aria-label="صفحه اصلی دارما">
           <img src="/media/darma-logo-blue.webp" width="320" height="226" alt="دارما"/>
         </Link>
-        <nav className="header-links" aria-label="راهنما و مجله">
-          <Link href="/size-guide">راهنمای سایز</Link>
-          <Link href="/magazine">مجله دارما</Link>
+        <nav className="header-links" aria-label="فروش و ارتباط">
+          <Link href="/contact#wholesale">فروش عمده</Link>
+          <Link href="/contact" className="header-contact">تماس با ما</Link>
         </nav>
       </div>
     </header>
