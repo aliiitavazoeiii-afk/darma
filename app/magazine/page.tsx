@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { seoMetadata } from "@/lib/metadata";
 import { getCmsHome, getCmsArticles } from "@/lib/cms";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = seoMetadata({
   title: "مجله دارما | راهنمای لباس زیر زنانه",
   description: "راهنماهای تخصصی دارما درباره سایز، جنس پارچه و نگهداری لباس زیر زنانه. مقالات پس از بررسی و تأیید علمی و محصولی منتشر می‌شوند.",

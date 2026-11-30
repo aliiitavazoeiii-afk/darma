@@ -1,3 +1,4 @@
+import { formats, patterns } from "./shop-navigation";
 export type Collection = {
   slug: string;
   name: string;
@@ -7,6 +8,8 @@ export type Collection = {
 };
 
 export const collections: Collection[] = [
+  ...patterns.filter(p => p.slug !== "everyday").map(p => ({...p, eyebrow: "DARMA", description: "مدل‌های " + p.name + " دارما", ready: false})),
+  ...formats.map(f => ({...f, eyebrow: "DARMA", description: "محصولات دارما با بسته‌بندی " + f.name, ready: false})),
   {
     slug: "lace",
     name: "مدل‌های توری",

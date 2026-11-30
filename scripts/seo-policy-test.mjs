@@ -32,7 +32,7 @@ need("app/product/[slug]/page.tsx", /priceCurrency":\s*"IRR"/, "Structured curre
 need("app/page.tsx", /JsonLd/, "Machine-readable brand entities missing");
 need("app/page.tsx", /Organization/, "Organization brand entity missing");
 need("app/page.tsx", /WebSite/, "WebSite brand entity missing");
-need("app/page.tsx", /hero-desktop\.webp/, "Approved real hero asset must be referenced");
+need("app/page.tsx", /color\/hero\.webp/, "Selected storefront hero artwork must be referenced");
 need("app/page.tsx", /fetchPriority="high"/, "Hero LCP must request high priority");
 need("app/globals.css", /\.hero--product/, "Approved white-brief hero styling must exist");
 need("app/globals.css", /\.collections__slats/, "Approved slanted collections must remain");

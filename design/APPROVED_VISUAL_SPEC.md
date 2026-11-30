@@ -1,5 +1,7 @@
 # DARMA — approved home visual blueprint
 
+**Current storefront:** Follow the owner’s UI change rule in the root AGENTS.md. The implemented atelier storefront takes precedence over earlier visual references below.
+
 ## Source of truth and scope
 The original editorial layout was approved on 2026-11-05. On 2026-11-19 the owner explicitly superseded **only the visual color identity** with **Mocha Elegance**. Preserve layout, real photos, CMS content, product prices, URLs and technical/SEO architecture.
 This document preserves the screenshot's layout logic. The composition of the previously approved design remains authoritative, but the owner’s later Mocha Elegance palette overrides its former rose/mauve palette. The binary screenshot is in the ChatGPT conversation at a_cinematic_high_end_fashion_e_commerce_homepage.png (1024x1536) and should be copied into the repo separately.

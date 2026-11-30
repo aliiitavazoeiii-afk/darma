@@ -21,7 +21,7 @@ const viewports=[
   {name:"tablet",width:768,height:1024},
   {name:"desktop",width:1440,height:900}
 ];
-const pages=["/","/shop","/shop/packs","/magazine","/about","/contact"];
+const pages=["/","/shop","/shop/packs","/magazine","/about","/contact","/offers","/size-guide","/assistant","/shop/striped","/shop/printed","/shop/single","/shop/pack-3","/shop/pack-4","/shop/pack-5"];
 let browser;
 try{
   let ready=false;
@@ -33,7 +33,7 @@ try{
     await delay(450);
   }
   assert.ok(ready,"Production Next.js server did not start: "+output.slice(-1500));
-  browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || undefined,args:["--no-sandbox"]});
   fs.mkdirSync("test-artifacts/mocha-elegance",{recursive:true});
   for(const viewport of viewports){
     const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},
@@ -66,52 +66,96 @@ try{
       assert.equal(measure.palette.mocha.toLowerCase(),"#c7ad96");
       assert.equal(measure.palette.sage.toLowerCase(),"#788779");
       assert.equal(measure.palette.cream.toLowerCase(),"#f8f5f0");
-      assert.equal(measure.footerBg,"rgb(73,54,47)",viewport.name+" "+route+" footer must be espresso");
+      if(route!=="/assistant") assert.equal(measure.footerBg,"rgb(18,57,132)",viewport.name+" "+route+" footer must use brand blue");
       if(route==="/"){
-        const hero=page.locator(".hero--product .hero__art img");
+        const hero=page.locator(".opening-photo img");
         assert.equal(await hero.count(),1,"Approved real hero image must still render");
         const img=await hero.evaluate(async node=>{await node.decode().catch(()=>{});return {src:node.getAttribute("src"),valid:node.complete&&node.naturalWidth>0}});
-        assert.equal(img.src,"/media/hero-desktop.webp","Owner photo URL may not be changed");
+        assert.equal(img.src,"/media/color/hero.webp","Owner photo URL may not be changed");
         assert.ok(img.valid,"Hero photo must decode in "+viewport.name);
-        const campaign=page.locator(".daily__message .button--rose");
-        const buttonStyle=await campaign.evaluate(node=>({
-          bg:getComputedStyle(node).backgroundColor,
-          color:getComputedStyle(node).color
-        }));
-        assert.equal(buttonStyle.bg,"rgb(73, 54, 47)","Primary CTA must be espresso");
-        assert.equal(buttonStyle.color,"rgb(255, 252, 248)","Primary CTA must use warm white text");
-        const sageAudit=await page.evaluate(()=>{
-          const cssColor=(selector,pseudo)=>{
-            const node=document.querySelector(selector);
-            if(!node)throw Error("Missing sage component "+selector);
-            return getComputedStyle(node,pseudo||null).backgroundColor.replace(/\s+/g,"");
-          };
-          return {
-            hero:cssColor(".hero--product .hero__copy .editorial-label","::before"),
-            benefit:cssColor(".benefits__grid>div:nth-child(2) svg"),
-            dailyEyebrow:cssColor(".daily__message .editorial-label","::before"),
-            dailyBadge:cssColor(".daily__pending"),
-            dailyBadgeDot:cssColor(".daily__pending","::before"),
-            best:cssColor(".bestseller__sidebar .editorial-label","::after"),
-            collectionArrow:cssColor(".collection-slat--2 .collection-slat__label svg"),
-            magazine:cssColor(".magazine__intro .editorial-label","::before"),
-            footer:cssColor(".site-footer__about h2","::before")
-          };
+        assert.equal(await page.locator(".fabric-shelf a").count(),3);
+        assert.equal(await page.locator(".quick-row a").count(),3);
+        const fit=page.locator(".quick.fit");
+        const fitState=await fit.evaluate(node=>{
+          const label=node.querySelector('b[data-text="fit_label"]');
+          const other=[...node.parentElement.querySelectorAll('.quick:not(.fit) > b')];
+          const original=getComputedStyle(label).position;
+          const image=document.createElement("img");image.alt="";image.src="/media/color/hero.webp";node.prepend(image);
+          const clipped=getComputedStyle(label).clipPath;
+          const width=label.getBoundingClientRect().width;
+          const otherPositions=other.map(x=>getComputedStyle(x).position);
+          image.remove();
+          return {original,clipped,width,otherPositions,restored:getComputedStyle(label).position};
         });
-        const sageRgb="rgb(120,135,121)";
-        for(const [role,color] of Object.entries(sageAudit)){
-          assert.equal(color,role==="dailyBadge"?"rgb(232,238,230)":sageRgb,
-            viewport.name+" sage must be visibly implemented in "+role);
+        assert.equal(fitState.original,"static","Size-guide fallback label remains visible");
+        assert.equal(fitState.clipped,"inset(50%)","Uploaded size-guide image must not have a duplicate visible label");
+        assert.equal(fitState.width,1,"Label remains accessible but visually hidden");
+        assert.equal(fitState.restored,"static","Removing the artwork restores the fallback label");
+        assert.deepEqual(fitState.otherPositions,["static","static"],"Other quick card labels remain unchanged");
+        assert.equal(await fit.getAttribute("href"),"/assistant");
+        await page.locator(".model-menu summary").click();
+        assert.ok(await page.locator(".model-menu a[href='/shop/pack-4']").isVisible());
+        const menu=page.locator(".model-menu[open] div");
+        const layering=await menu.evaluate(node=>{
+          const rect=node.getBoundingClientRect(),header=node.closest(".atelier-nav");
+          const stripeY=header.getBoundingClientRect().bottom-9;
+          const stripeX=rect.left+rect.width/2;
+          const overlaps=stripeY>rect.top&&stripeY<rect.bottom;
+          return {overlaps,menuOnTop:!overlaps||node.contains(document.elementFromPoint(stripeX,stripeY)),
+            rowZ:Number(getComputedStyle(header.querySelector(".atelier-nav__row")).zIndex),
+            stripeZ:Number(getComputedStyle(header,"::after").zIndex)};
+        });
+        assert.ok(layering.rowZ>layering.stripeZ&&layering.menuOnTop,"Menu must paint above the decorative header stripe");
+        for(const link of await menu.locator("a").all()){
+          await link.click({trial:true});
         }
-        console.log("DARMA SAGE HOME ACCENTS PASS "+viewport.name+" / "+Object.keys(sageAudit).length+" selectors");
+        const logoHeight=await page.locator(".color-logo img").evaluate(node=>node.getBoundingClientRect().height);
+        assert.ok(Math.abs(logoHeight-Math.max(44,Math.min(88,viewport.width*.073)))<1,"Logo must render at the approved larger responsive size");
+        const logo = await page.locator(".color-logo").boundingBox();
+        const header = await page.locator(".atelier-nav").boundingBox();
+        assert.ok(Math.abs(logo.x + logo.width / 2 - header.x - header.width / 2) < 1, "Logo is centered in the header");
+        await page.locator(".model-menu summary").click();
+        assert.equal(await page.locator(".opening .opening-copy").count(),0,"No separate yellow text panel");
+        assert.equal(await page.locator(".opening .studio-button").count(),0,"No separate hero CTA");
+        assert.equal(await page.locator(".opening-banner-link").getAttribute("href"),"/shop","Full hero remains a real shop link");
+        const banner=await hero.evaluate(node=>{
+          const rect=node.getBoundingClientRect(),section=node.closest(".opening").getBoundingClientRect();
+          return {width:rect.width,height:rect.height,sectionWidth:section.width,sectionHeight:section.height,naturalWidth:node.naturalWidth,naturalHeight:node.naturalHeight,fit:getComputedStyle(node).objectFit};
+        });
+        assert.ok(Math.abs(banner.width-banner.sectionWidth)<=2,"Hero image fills full width");
+        assert.ok(Math.abs(banner.height-banner.sectionHeight)<=2,"No extra hero panel or vertical whitespace");
+        assert.ok(Math.abs(banner.height-banner.width*banner.naturalHeight/banner.naturalWidth)<=2,"Hero preserves original image ratio");
+        assert.equal(banner.fit,"contain","Hero must not crop the artwork");
       }
-      if(route==="/shop"){
-        const sageShop=await page.evaluate(()=>({
-          inner:getComputedStyle(document.querySelector(".inner-hero .editorial-label"),"::before").backgroundColor.replace(/\s+/g,""),
-          category:getComputedStyle(document.querySelector(".collection-link:nth-child(2)"),"::before").backgroundColor.replace(/\s+/g,"")
-        }));
-        assert.equal(sageShop.inner,"rgb(120,135,121)","Inner pages need visible sage accent");
-        assert.equal(sageShop.category,"rgb(120,135,121)","Shop category bookmark must be sage");
+      if(route==="/assistant"){
+        const name=page.getByRole("textbox",{name:"اسم شما"});
+        await page.evaluate(()=>document.fonts.ready);
+        await page.screenshot({path:"test-artifacts/mocha-elegance/"+viewport.name+"-assistant.png",fullPage:true,animations:"disabled"});
+        await name.fill("سارا");
+        await page.getByRole("button",{name:"ارسال",exact:true}).click();
+        await page.getByRole("log").getByText("سارا عزیز،",{exact:false}).waitFor();
+        await page.getByRole("button",{name:"راهنمای سایز",exact:true}).click();
+        await page.getByRole("button",{name:"۳۶ تا ۳۸",exact:true}).click();
+        await page.getByRole("log").getByText("طبق جدول دارما، سایز متناظر M است.",{exact:false}).waitFor();
+        const message=page.getByRole("textbox",{name:"پیام شما"});
+        await message.fill("سلام");
+        await page.getByRole("button",{name:"انتخاب ایموجی"}).click();
+        await page.getByRole("button",{name:"😊",exact:true}).click();
+        assert.ok((await message.inputValue()).includes("😊"));
+        await page.route("**/api/assistant",async route=>{
+          const payload=route.request().postDataJSON();
+          assert.ok(payload.messages.at(-1).content.includes("😊"));
+          await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({answer:"سلام سارا، چطور کمکت کنم؟ 😊"})});
+        });
+        await message.press("Enter");
+        await page.getByRole("log").getByText("سلام سارا، چطور کمکت کنم؟ 😊",{exact:true}).waitFor();
+        await page.getByRole("button",{name:"شروع دوباره",exact:true}).click();
+        await name.waitFor();
+      }
+      if(route==="/size-guide"){
+        const option=page.locator(".size-choices details").first();
+        await option.locator("summary").click();
+        assert.ok(await option.locator("strong").isVisible());
       }
       if(route==="/"||route==="/shop"||route==="/shop/packs"){
         await page.evaluate(()=>document.fonts.ready);

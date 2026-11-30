@@ -1,22 +1,27 @@
 import Link from "next/link";
-import { Icon } from "@/components/icons";
+import { formats } from "@/lib/shop-navigation";
 
-export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+export function SiteHeader() {
   return (
-    <header className={overlay ? "site-header site-header--overlay" : "site-header site-header--solid"}>
-      <div className="site-header__inner">
-        <nav className="site-header__nav" aria-label="ناوبری اصلی">
-          <Link href="/shop">محصولات</Link>
-          <Link href="/shop/packs">پک‌ها</Link>
-          <Link href="/magazine">مجله دارما</Link>
-          <Link href="/about">درباره ما</Link>
+    <header className="atelier-nav">
+      <div className="atelier-nav__row">
+        <nav className="header-links" aria-label="خرید">
+          <details className="model-menu">
+            <summary>مدل‌ها</summary>
+            <div>
+              {formats.map(format => <Link key={format.slug} href={"/shop/" + format.slug}>{format.name}</Link>)}
+              <Link href="/shop">همه مدل‌ها</Link>
+            </div>
+          </details>
+          <Link href="/#collections">مجموعه‌ها</Link>
         </nav>
-        <Link className="site-header__brand" href="/" aria-label="صفحه اصلی دارما" lang="en">DARMA</Link>
-        <div className="site-header__tools">
-          <Link href="/shop" aria-label="جستجو در محصولات"><Icon name="search"/></Link>
-          <Link href="/contact" aria-label="ارتباط با دارما"><Icon name="heart"/></Link>
-          <Link href="/contact" aria-label="حساب و سفارش‌ها، در حال آماده‌سازی"><Icon name="user"/></Link>
-        </div>
+        <Link href="/" className="color-logo" aria-label="صفحه اصلی دارما">
+          <img src="/media/darma-logo-blue.webp" width="320" height="226" alt="دارما"/>
+        </Link>
+        <nav className="header-links" aria-label="فروش و ارتباط">
+          <Link href="/contact#wholesale">فروش عمده</Link>
+          <Link href="/contact" className="header-contact">تماس با ما</Link>
+        </nav>
       </div>
     </header>
   );
