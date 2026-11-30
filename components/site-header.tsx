@@ -2,12 +2,27 @@ import Link from "next/link";
 import { formats } from "@/lib/shop-navigation";
 
 export function SiteHeader() {
-  return <header className="atelier-nav"><div className="atelier-nav__row">
-    <Link href="/" className="color-logo" aria-label="صفحه اصلی دارما"><img src="/media/darma-logo.webp" width="71" height="50" alt="دارما"/></Link>
-    <nav aria-label="فهرست اصلی">
-      <details className="model-menu"><summary>مدل‌ها</summary><div>{formats.map(f => <Link key={f.slug} href={"/shop/"+f.slug}>{f.name}</Link>)}<Link href="/shop">همه مدل‌ها</Link></div></details>
-      <Link href="/#collections">مجموعه‌ها</Link><Link href="/size-guide">راهنمای انتخاب سایز</Link><Link href="/magazine">مجله دارما</Link>
-    </nav>
-    <Link href="/contact" className="nav-contact">تماس با ما</Link>
-  </div></header>;
+  return (
+    <header className="atelier-nav">
+      <div className="atelier-nav__row">
+        <nav className="header-links" aria-label="خرید">
+          <details className="model-menu">
+            <summary>مدل‌ها</summary>
+            <div>
+              {formats.map(format => <Link key={format.slug} href={"/shop/" + format.slug}>{format.name}</Link>)}
+              <Link href="/shop">همه مدل‌ها</Link>
+            </div>
+          </details>
+          <Link href="/#collections">مجموعه‌ها</Link>
+        </nav>
+        <Link href="/" className="color-logo" aria-label="صفحه اصلی دارما">
+          <img src="/media/darma-logo-blue.webp" width="320" height="226" alt="دارما"/>
+        </Link>
+        <nav className="header-links" aria-label="راهنما و مجله">
+          <Link href="/size-guide">راهنمای سایز</Link>
+          <Link href="/magazine">مجله دارما</Link>
+        </nav>
+      </div>
+    </header>
+  );
 }

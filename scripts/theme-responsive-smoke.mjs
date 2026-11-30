@@ -110,7 +110,10 @@ try{
           await link.click({trial:true});
         }
         const logoHeight=await page.locator(".color-logo img").evaluate(node=>node.getBoundingClientRect().height);
-        assert.ok(Math.abs(logoHeight-Math.max(44,Math.min(63,viewport.width*.046)))<1,"Logo must render at the approved larger responsive size");
+        assert.ok(Math.abs(logoHeight-Math.max(44,Math.min(88,viewport.width*.073)))<1,"Logo must render at the approved larger responsive size");
+        const logo = await page.locator(".color-logo").boundingBox();
+        const header = await page.locator(".atelier-nav").boundingBox();
+        assert.ok(Math.abs(logo.x + logo.width / 2 - header.x - header.width / 2) < 1, "Logo is centered in the header");
         await page.locator(".model-menu summary").click();
         assert.equal(await page.locator(".opening .opening-copy").count(),0,"No separate yellow text panel");
         assert.equal(await page.locator(".opening .studio-button").count(),0,"No separate hero CTA");
